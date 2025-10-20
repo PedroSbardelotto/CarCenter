@@ -1,0 +1,42 @@
+@model IEnumerable<CarCenter.Models.Carro>
+
+@{
+    ViewData["Title"] = "Carros";
+}
+
+<h1>Carros</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Cadastrar Novo Carro</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Marca)</th>
+            <th>@Html.DisplayNameFor(model => model.Modelo)</th>
+            <th>@Html.DisplayNameFor(model => model.AnoFabricacao)</th>
+            <th>@Html.DisplayNameFor(model => model.AnoModelo)</th>
+            <th>@Html.DisplayNameFor(model => model.Chassi)</th>
+            <th>@Html.DisplayNameFor(model => model.Preco)</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Marca)</td>
+                <td>@Html.DisplayFor(modelItem => item.Modelo)</td>
+                <td>@Html.DisplayFor(modelItem => item.AnoFabricacao)</td>
+                <td>@Html.DisplayFor(modelItem => item.AnoModelo)</td>
+                <td>@Html.DisplayFor(modelItem => item.Chassi)</td>
+                <td>@Html.DisplayFor(modelItem => item.Preco)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Detalhes</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

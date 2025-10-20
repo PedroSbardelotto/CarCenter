@@ -1,0 +1,47 @@
+﻿# Arquivo .gitignore padrão para projetos .NET
+
+## Pastas de dependências e ferramentas
+/packages/
+project.lock.json
+*.nuget.props
+*.nuget.targets
+
+## Pastas de compilação e publicação
+/[Bb]in/
+/[Oo]bj/
+/[Pp]ublish/
+
+## Arquivos de configuração e de usuário específicos do Visual Studio
+*.user
+*.suo
+*.sln.docstates
+.vs/
+.vscode/
+
+## Arquivos de configuração de desenvolvimento local (NÃO comite segredos!)
+appsettings.Development.json
+secrets.json
+
+## Arquivos gerados pelo Entity Framework Core
+# Nota: Geralmente é bom comitar a pasta 'Migrations', mas se preferir não o fazer, descomente a linha abaixo.
+# Migrations/
+
+## Arquivos do sistema operacional
+# Windows
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+## Arquivos de log e cache
+*.log
+*.temp
+*.tmp
+*.cache

@@ -1,0 +1,84 @@
+@model IEnumerable<CarCenter.Models.Nota>
+
+@{
+    ViewData["Title"] = "Vendas Realizadas";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<h1>Vendas Realizadas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Lançar Nova Venda</a>
+</p>
+
+<form asp-action="Index" method="get">
+    <div class="row g-3 align-items-center">
+        <div class="col-auto">
+            <label class="col-form-label">Cliente:</label>
+        </div>
+        <div class="col-auto">
+            <input type="text" name="searchCliente" value="@ViewData["CurrentCliente"]" class="form-control" />
+        </div>
+
+        <div class="col-auto">
+            <label class="col-form-label">Vendedor:</label>
+        </div>
+        <div class="col-auto">
+            <input type="text" name="searchVendedor" value="@ViewData["CurrentVendedor"]" class="form-control" />
+        </div>
+
+        <div class="col-auto">
+            <label class="col-form-label">Marca/Modelo:</label>
+        </div>
+        <div class="col-auto">
+            <input type="text" name="searchModelo" value="@ViewData["CurrentModelo"]" class="form-control" />
+        </div>
+
+        <div class="col-auto">
+            <input type="submit" value="Buscar" class="btn btn-primary" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </div>
+</form>
+<br />
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Numero)</th>
+            <th>@Html.DisplayNameFor(model => model.DataEmissao)</th>
+            <th>@Html.DisplayNameFor(model => model.Garantia)</th>
+            <th>@Html.DisplayNameFor(model => model.ValorVenda)</th>
+            <th>@Html.DisplayNameFor(model => model.Comprador)</th>
+            <th>@Html.DisplayNameFor(model => model.Vendedor)</th>
+            <th>@Html.DisplayNameFor(model => model.Carro)</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Numero)</td>
+                <td>@Html.DisplayFor(modelItem => item.DataEmissao)</td>
+                <td>@Html.DisplayFor(modelItem => item.Garantia)</td>
+                <td>@Html.DisplayFor(modelItem => item.ValorVenda)</td>
+                <td>@Html.DisplayFor(modelItem => item.Comprador.Nome)</td>
+                <td>@Html.DisplayFor(modelItem => item.Vendedor.Nome)</td>
+                <td>@Html.DisplayFor(modelItem => item.Carro.MarcaModelo)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Detalhes</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
